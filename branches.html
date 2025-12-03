@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>School Branches — Tiruppur, Coimbatore, Pollachi, Erode</title>
+  <style>
+    :root{--accent:#2255ff;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, Arial; margin:0; color:#111; background:#f6f8fb}
+    .container{max-width:1000px;margin:30px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    header h1{font-size:1.25rem;margin:0}
+    .search{display:flex;gap:8px}
+    .search input{padding:8px 10px;border-radius:8px;border:1px solid #ddd;min-width:220px}
+
+    .branches{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:18px}
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(18,24,40,0.04)}
+    .card .head{display:flex;align-items:center;justify-content:space-between}
+    .city{font-weight:700}
+    .summary{color:var(--muted);margin-top:6px}
+
+    .details{margin-top:12px;border-top:1px dashed #eee;padding-top:12px;display:none}
+    .details p{margin:6px 0;color:#333}
+    .toggle-btn{background:none;border:none;color:var(--accent);cursor:pointer;font-weight:600;padding:6px}
+
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .actions a{padding:8px 10px;border-radius:8px;text-decoration:none;border:1px solid #e6e9ef}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:14px}
+
+    @media(max-width:800px){
+      .branches{grid-template-columns:1fr}
+      .search input{min-width:120px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Our School Branches</h1>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Search city or branch..." aria-label="Search branches">
+        <button id="clearBtn" class="toggle-btn" title="Clear">Clear</button>
+      </div>
+    </header>
+
+    <div class="branches" id="branchesList">
+      <!-- Card: Tiruppur -->
+      <article class="card" data-city="tiruppur">
+        <div class="head">
+          <div>
+            <div class="city">Tiruppur Branch</div>
+            <div class="summary">Stateboard, Nursery to Grade 12</div>
+          </div>
+          <div>
+            <button class="toggle-btn btn-open">View details ▾</button>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><strong>Address:</strong> 12 A, Avinashi Road, Tiruppur, Tamil Nadu — 641601</p>
+          <p><strong>Contact:</strong> +91 95000 11111</p>
+          <p><strong>Principal:</strong> Mr. R. Kumar</p>
+          <p><strong>Facilities:</strong> Smart classrooms, Library, Labs, Bus facility</p>
+          <p><strong>Timings:</strong> 8:30 AM — 3:30 PM (Mon — Fri)</p>
+        </div>
+      </article>
+
+      <!-- Card: Coimbatore -->
+      <article class="card" data-city="coimbatore">
+        <div class="head">
+          <div>
+            <div class="city">Coimbatore Branch</div>
+            <div class="summary">CBSE, Nursery to Grade 12</div>
+          </div>
+          <div>
+            <button class="toggle-btn btn-open">View details ▾</button>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><strong>Address:</strong> 88/2, Sathy Road, Coimbatore, Tamil Nadu — 641014</p>
+          <p><strong>Contact:</strong> +91 95000 22222</p>
+          <p><strong>Principal:</strong> Ms. L. Priya</p>
+          <p><strong>Facilities:</strong> Science Park, Computer Lab, Playground</p>
+          <p><strong>Timings:</strong> 9:00 AM — 4:00 PM (Mon — Fri)</p>
+        </div>
+      </article>
+
+      <!-- Card: Pollachi -->
+      <article class="card" data-city="pollachi">
+        <div class="head">
+          <div>
+            <div class="city">Pollachi Branch</div>
+            <div class="summary">Stateboard, Nursery to Grade 10</div>
+          </div>
+          <div>
+            <button class="toggle-btn btn-open">View details ▾</button>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><strong>Address:</strong> 45, Gandhi Road, Pollachi, Tamil Nadu — 642002</p>
+          <p><strong>Contact:</strong> +91 95000 33333</p>
+          <p><strong>Principal:</strong> Mr. S. Ramesh</p>
+          <p><strong>Facilities:</strong> Vocational training, Art centre, Transport</p>
+          <p><strong>Timings:</strong> 8:45 AM — 3:15 PM (Mon — Fri)</p>
+        </div>
+      </article>
+
+      <!-- Card: Erode -->
+      <article class="card" data-city="erode">
+        <div class="head">
+          <div>
+            <div class="city">Erode Branch</div>
+            <div class="summary">Matriculation & Stateboard, Nursery to Grade 12</div>
+          </div>
+          <div>
+            <button class="toggle-btn btn-open">View details ▾</button>
+          </div>
+        </div>
+
+        <div class="details">
+          <p><strong>Address:</strong> 9, Bhavani Road, Erode, Tamil Nadu — 638001</p>
+          <p><strong>Contact:</strong> +91 95000 44444</p>
+          <p><strong>Principal:</strong> Mrs. V. Nithya</p>
+          <p><strong>Facilities:</strong> Auditorium, STEM lab, Cafeteria</p>
+          <p><strong>Timings:</strong> 9:00 AM — 3:30 PM (Mon — Fri)</p>
+        </div>
+      </article>
+
+    </div>
+
+    <footer>
+      Tip: Click "View details" to expand a branch. Use the search box to filter by city or keyword.
+    </footer>
+  </div>
+
+  <script>
+    // Basic JS: toggle details and search filter
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const branchesList = document.getElementById('branchesList');
+      const buttons = branchesList.querySelectorAll('.btn-open');
+      buttons.forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const card = btn.closest('.card');
+          const details = card.querySelector('.details');
+          const isOpen = details.style.display === 'block';
+          // close all details if opening new (accordion behavior)
+          if(!isOpen){
+            branchesList.querySelectorAll('.details').forEach(d=> d.style.display = 'none');
+            branchesList.querySelectorAll('.btn-open').forEach(b=> b.textContent = 'View details ▾');
+            details.style.display = 'block';
+            btn.textContent = 'Hide details ▴';
+          } else {
+            details.style.display = 'none';
+            btn.textContent = 'View details ▾';
+          }
+        });
+      });
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearBtn');
+      searchInput.addEventListener('input', ()=>{
+        const q = searchInput.value.trim().toLowerCase();
+        branchesList.querySelectorAll('.card').forEach(card=>{
+          const city = card.getAttribute('data-city') || '';
+          const text = card.textContent.toLowerCase();
+          if(!q || city.includes(q) || text.includes(q)) card.style.display = '';
+          else card.style.display = 'none';
+        });
+      });
+      clearBtn.addEventListener('click', ()=>{
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
+      });
+
+    });
+  </script>
+</body>
+</html>
